@@ -1,0 +1,14 @@
+set-brightness --percent 80
+
+clear-screen --color blue
+sleep --duration 1.1
+clear-screen --color #008000
+sleep --duration 1.1
+
+# Alternate command format
+clearScreen red
+
+# Shortcut possible on default option
+sleep 5
+
+run-script snowflakes.js
