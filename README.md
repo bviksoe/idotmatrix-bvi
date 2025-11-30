@@ -76,7 +76,13 @@ Use the following `<DEVICE>` values to detect it.
  <mac>  - Use a MAC address in format: 11:22:33:44:55:66:77:88
 ```
 
-While most examples shown here are single commands executed on the command line, you have the possibility to load a scripting file that contains multiple commands.
+So, for just starting a regular effect on the command line, do this:
+
+```sh
+node index.mjs auto scrolltext --style marquee --text "This is a test"
+```
+
+While most examples shown here are single commands executed on the command line, you have the possibility to load a command file that contains multiple commands.
 
 ```sh
 node index.mjs <DEVICE> @<FILENAME>
@@ -85,10 +91,16 @@ node index.mjs <DEVICE> @<FILENAME>
 The `@filename` syntax will load the file and execute lines one-by-one.<br>
 Any line beginning with the `#` character is treated as a comment.
 
+You can try to run the sample test file:
+
+```sh
+node index.mjs auto @scripts/test001.txt
+```
+
 
 ## Supported Commands
 
-An iDotMatrix device supports a range of effects and management commands, allowing you to display images, animated GIFs and draw on the LED display as a canvas.
+An iDotMatrix device supports a range of effects and management commands, allowing you to display images, animated GIFs and draw on the LED display like a canvas.
 
 ### Command Syntax
 
@@ -109,242 +121,33 @@ scrolltext --text "This is a text" --style scrollup --speed 90
 
 ## All Available Commands
 
-Below is the full list of commands and options.
-
----
-
-### Clear Screen
-
-Command: `clear-screen`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --color            | Y     | Background color to fill screen with.<br> Use any valid CSS color format: `black`, `rgb(0,0,0)`, `#000000`.
-
----
-
-### Draw Pixel
-
-Command: `draw-pixel`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --pos              | Y     | Pixel position in format: `(x,y)` or `(x,y,color)`.
-| --xy               |       | Same as <i>--pos</i>
-| --color            |       | Color to fill pixel with.
-| --without-response |       | When 1, turns off protocol ACK (faster).
-| --response-delay   |       | Tweak the idle delay. Default: 20 (millisec).
-
----
-
-### Draw Multiple Pixels
-
-Command: `draw-pixels`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --coords           | Y     | List of pixel positions in format: `(x,y)` `(x,y)` ...
-| --color            |       | Color to fill all pixels with.
-| --style            |       | Drawing method.<br>Format: 0-2 or `plot`,`mirrorx`,`mirrory`
-| --without-response |       | When 1, turns off protocol ACK (faster).
-| --response-delay   |       | Tweak the idle delay. Default: 20 (millisec).
-
----
-
-### Clock Effect
-
-Command: `clock`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --style            | Y     | Clock effect style.<br>Format: 0-7 or `default`,`xmas`,`racing`,`inverted`,`hourglass`,`frame`,`square`,`band`.
-| --showDate         |       | Show the date on the clockface. This is a <i>flag</i>, so no value needed.
-| --hours24          |       | Show time as 24-hours. This is a <i>flag</i>, so no value needed.
-
----
-
-### Scrolling Text Effect
-
-Command: `scrolltext`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --text             | Y     | Text (long texts may not be supported).
-| --style            |       | Scrolling style.<br>Format: 0-8 or `fixed`,`marquee`,`rtl`,`scrollup`,`scrolldown`,`strobe`,`fade`,`fallingblocks`,`laser`.
-| --color            |       | Text color (for bg-mode `color`).
-| --bg-color         |       | Background color (for bg-mode `color`).
-| --bg-mode          |       | Background color mode.<br>Format: 0-4 or `white`,`color`,`bluegradient`,`pastelgradient`,`pinkgradient`.
-| --speed            |       | Scrolling speed (100 is a good value).
-
----
-
-### Display Static Image
-
-Command: `image`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --file             | Y     | Filename for image (jpg, png, bmp, avif).
-| --screen-size      |       | Size of your device display. Format: `32x32` (default: 32x32).
-| --scale-algo       |       | The scaling algorithm to use in ffmpeg.<br>Format: `lanczos`,`neighbor`,`bilinear`,`bicubic`,`bicublin`,`area`,`gauss`,`spline`.
-| --raw              |       | Send PNG image to device without processing (no ffmpeg). This is a <i>flag</i>, so no value needed.
-
----
-
-### Display Animated Image
-
-Command: `gif`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --file             | Y     | Filename for image (only GIF images).<br>Pick simple animations only. ffmpeg will try to resize to your device's resolution.
-| --screen-size      |       | Size of your device display. Format: `32x32` (default: 32x32).
-| --scale-algo       |       | The scaling algorithm to use in ffmpeg.<br>Format: `lanczos`,`neighbor`,`bilinear`,`bicubic`,`bicublin`,`area`,`gauss`,`spline`.
-| --raw              |       | Send GIF file to device without processing (no ffmpeg). This is a <i>flag</i>, so no value needed.
-
----
-
-### Built-in Effects
-
-Command: `effect`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --style            | Y     | Effect type. Format: 0-9.
-| --colors           |       | A list of colors to use. At least 2-8 colors must be given. <br>Format: `color` `color` `color` ...<br> Use any valid CSS color format: `black`, `rgb(0,0,0)`, `#000000`...
-
----
-
-### Scoreboard Effect
-
-Command: `scoreboard`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --score1           |       | Value of score #1. Format: 0-999.
-| --score2           |       | Value of score #2. Format: 0-999.
-
----
-
-### Chronograph Effect
-
-Command: `chronograph`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --mode             | Y     | Mode.<br>Format: 0-2 or `reset`,`start`,`pause`,`continue`.
-
----
-
-### Countdown Effect
-
-Command: `countdown`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --time             | Y     | Initial countdown value in format: `MM:SS` (minutes seconds).
-| --mode             |       | Mode.<br>Format: 0-3 or `disable`,`start`,`pause`,`continue`.
-| --colors           |       | A list of colors to use. <br>Format: `color` `color`<br> Use any valid CSS color format: `black`, `rgb(0,0,0)`, `#000000`...
-
----
-
-### Set Time
-
-Command: `set-time`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --time             | Y     | Adjust system clock on device.<br>Format: `yyyy-mm-dd HH:MM` or any valid date format. Default: `now`.
-
----
-
-### Set Eco Mode
-
-Command: `set-eco-mode`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --start-time       |       | The starting time. Format: `HH:MM`.
-| --end-time         |       | The ending time. Format: `HH:MM`.
-| --flag             |       | Flag? Format: `0` or `1`.
-| --light            |       | Brightness percent?
-
----
-
-### Reset Device
-
-Command: `reset-device-hard`
-
----
-
-### Screen Freeze
-
-Command: `screen-freeze`
-
----
-
-### Screen Off
-
-Command: `screen-off`
-
----
-
-### Screen On
-
-Command: `screen-on`
-
----
-
-### Set Screen Brightness
-
-Command: `set-brightness`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --percent          | Y     | Adjust screen brightness. Format: 0-100.
-
----
-
-### Flip the Screen
-
-Command: `flip-screen`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --flip             |       | Flip screen upside-down. This is a <i>flag</i>, so no value needed.
-
----
-
-### Sleep
-
-Command: `sleep`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --duration         |       | Duration to pause script (in seconds).
-
----
-
-### Set Script Variable
-
-Command: `set-var`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --name             | Y     | Name of the variable.
-| --expr             |       | Expression.<br>Examples: `1234`, `1 + other_variable`.
-| --export           |       | Export variable to all future command options.
-
----
-
-### Run JavaScript Code
-
-Command: `run-script`
-
-| Option             | Def   | Description
-|--------------------|-------|--------------------
-| --file             | Y     | A file with JavaScript source code.
-| --random-file      |       | A list of files where a random entry will be chosen from.
+The complete command list with parameters can be found here: 
+[All Commands](./COMMANDS.md).
+
+| Command                                                  | Description
+|----------------------------------------------------------|-----------------------------------
+| [clear-screen](./COMMANDS.md#clear-screen )              | Clears the screen.
+| [draw-pixel](./COMMANDS.md#draw-pixel)                   | Draw a pixel on the screen.
+| [draw-pixels](./COMMANDS.md#draw-multiple-pixels)        | Draw several pixels (same color).
+| [clock](./COMMANDS.md#clock-effect)                      | Show the clockface effect.
+| [scrolltext](./COMMANDS.md#scrolling-text-effect)        | Marquee scrolling text effect.
+| [image](./COMMANDS.md#display-static-image)              | Show a static image.
+| [gif](./COMMANDS.md#display-animated-image)              | Show an animated GIF image.
+| [effect](./COMMANDS.md#built-in-effects)                 | Show some built-in pixel effects.
+| [scoreboard](./COMMANDS.md#scoreboard-effect)            | Show the Scoreboard effect.
+| [chronograph](./COMMANDS.md#chronograph-effect)          | Show the Chronograph effect.
+| [countdown](./COMMANDS.md#countdown-effect)              | Show the Countdown effect.
+| [set-time](./COMMANDS.md#set-time)                       | Set the system time on the device.
+| [set-eco-mode](./COMMANDS.md#set-eco-mode)               | Enable eco friendly mode.
+| [reset-device-hard](./COMMANDS.md#reset-device)          | Delete data and reset device.
+| [screen-freeze](./COMMANDS.md#screen-freeze)             | Freeze the screen.
+| [screen-off](./COMMANDS.md#screen-off)                   | Turn the screen off.
+| [screen-on](./COMMANDS.md#screen-on)                     | Turn the screen on.
+| [set-brightness](./COMMANDS.md#set-screen-brightness)    | Set the screen brightness.
+| [flip-screen](./COMMANDS.md#flip-the-screen)             | Flip the screen up-side down.
+| [sleep](./COMMANDS.md#sleep)                             | Pause a bit (_scripting_).
+| [set-var](./COMMANDS.md#set-script-variable)             | Set a variable (_scripting_).
+| [run-script](./COMMANDS.md#run-javascript-code)          | Run a JavaScript plugin (_scripting_).
 
 
 ## Useful Hints
@@ -381,7 +184,7 @@ for (let i = 0; i < 5; i++)
   await execute('draw-pixel', { color: 'white', pos: `(${i},${i})` });
 await execute('sleep', { duration: 10 });
 ```
-In the script, Node.js modules `fs` and `path`, image library `jimp` and objects `device`, `options` and `vars` are available.
+In the script, Node.js modules `fs` and `path`, image libraries `jimp` and `gifwrap`, and objects `device`, `options` and `vars` are available.
 
 ## Troubleshooting
 
