@@ -11,4 +11,4 @@ clearScreen red
 # Shortcut possible on default option
 sleep 5
 
-run-script snowflakes.js
+run-script scripts/snowflakes.js
