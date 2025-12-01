@@ -2,15 +2,6 @@
 
 Below is the full list of commands and options.
 
-<div>
-<style>
-  td:nth-child(1) {
-    width: 10em;
-    white-space: nowrap;
-    font-family: monospace;
-  }
-</style>
-
 ---
 
 ### Clear Screen
@@ -246,4 +237,3 @@ Command: `run-script`
 | --file             | Y     | A file with JavaScript source code.
 | --random-file      |       | A list of files where a random entry will be chosen from.
 
-</div>
