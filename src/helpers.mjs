@@ -38,6 +38,9 @@ export function logentry (title, cmd, options) {
 }
 
 
+/**
+ * Split a Buffer in chunks of `chunkSize` bytes.
+ */
 export function splitBuffer (buf, chunkSize = 1024) {
   const chunks = [ ];
   for (let offset = 0; offset < buf.length; offset += chunkSize) {
@@ -48,7 +51,7 @@ export function splitBuffer (buf, chunkSize = 1024) {
 
 
 /**
- * Parses a text in any CSS color syntax into its RGB components.
+ * Parse a text in any CSS color syntax into its RGB components.
  * You can use named colors too here (red, blue, etc).
  * @param {string} color 
  * @param {string} defValue 
@@ -61,7 +64,7 @@ export function parseColor (color, defValue = 'white') {
 
 
 /**
- * Parses a time text in HH:MM format into its hour/minute components.
+ * Parse a time text in `HH:MM` format into its hour/minute components.
  * @param {string} time
  * @returns {[ number, number ]} Time components.
  */
@@ -72,19 +75,20 @@ export function parseTime (time, defValue = '01:00') {
 
 
 /**
- * Parses a text in the form "(11,22)" into its x/y positions.
- * An optional color may be added, given "(11,22,black)".
+ * Parse a text in the form `(11,22)` into its x/y positions.
+ * An optional color may be added, given `(11,22,black)`.
  * @param {string} pos Input value.
  * @returns {{ x: number, y: number, color?: string }}
  */
 export function parseCoordinate (pos) {
+  if (typeof pos !== 'string') fatal('Position coordinate must be a string of format "(x,y)"')
   const m = pos.match(/^\(?(\d+),(\d+)(?:,(.+))?\)?$/) ?? [ 0, 0, undefined ];
   return { x: +m[1], y: +m[2], color: m[3] };
 }
 
 
 /**
- * Converts a string in form "32x32" into an array of the two values.
+ * Convert a string in form `32x32` into an array of the two values.
  * @param {string} value Input value.
  * @param {string} defValue Default value.
  * @returns {[ number,number ]}
@@ -95,7 +99,7 @@ export function parseDimensions (value, defValue = '32x32') {
 
 
 /**
- * Converts input value to a defined enum value.
+ * Convert input value to a defined enum value.
  * @param {string} value Input value.
  * @param {Object} EnumValues Object with enum key/value representations.
  * @param {number} defValue Default value.
@@ -107,7 +111,7 @@ export function parseEnum (value, EnumValues, defValue = 0) {
 
 
 /**
- * Verifies an FFMPEG scaling algorithm name.
+ * Verify an FFMPEG scaling algorithm name.
  * Allow the filename to have been encoded with the algorithm name.
  * @see https://trac.ffmpeg.org/wiki/Scaling
  * @param {string} name A known FFMPEG scaling algorithm 
@@ -176,7 +180,7 @@ export async function tryCatch (fn) {
 
 
 /**
- * Parses a command line string into its component.
+ * Parse a command line string into its component.
  * This takes into account any single/double quotes.
  * @param {string} s 
  * @returns {Array<string>} A list of commandline parts
@@ -202,7 +206,7 @@ export function splitCmd (s) {
 
 
 /**
- * Ensures that "ffmpeg" executable is available in system PATH.
+ * Ensure that FFMPEG executable is available in system PATH.
  */
 export async function ensureFFMPEG () {
   try { await util.promisify(cpr.execFile)('ffmpeg', [ '-version' ]) }
@@ -211,7 +215,7 @@ export async function ensureFFMPEG () {
 
 
 /**
- * Async version of setTimeout().
+ * Async version of `setTimeout()`.
  * @param {number} timeout Timeout in milliseconds.
  */
 export async function sleep (timeout) {
@@ -223,7 +227,7 @@ const BoolOptions = new Set([ 'flip', 'raw', 'showDate', 'hours24', 'export' ]);
 const ArrayOptions = new Set([ 'colors', 'coords', 'files', 'randomFile' ]);
 
 /**
- * Parses a list of command line components, and splits them into an
+ * Parse a list of command line components, and splits them into an
  * options map (where all --options are stored as kw), and an action
  * command (the first argument). Options are stored with camel-cased
  * as key names.

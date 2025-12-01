@@ -7,14 +7,14 @@ import { fatal } from './helpers.mjs';
 import { discoverDevice, connectDevice, disconnectDevice } from './device.mjs';
 
 
-// Global script variables store
+/// Global script variables store
 const vars = { emptyOptions: { } };
 
 /** @type {import('@stoprocent/noble').Peripheral} */
 let device = null;
 
 
-// Execute a command action string...
+/// Execute a command action string...
 async function execute (args) {
   const { cmd, options } = helpers.parseArgs(args, vars, actions);
   helpers.logentry('Running', cmd, options)
@@ -56,7 +56,7 @@ export async function main ()
         const parts = helpers.splitCmd(line);
         await execute(parts);
       }
-    } while (device && vars.loopForever)
+    } while (device && vars.loopForever);
   }
   else {
     await execute(args);
