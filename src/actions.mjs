@@ -43,6 +43,10 @@ import { fatal, warn } from './helpers.mjs';
 
 const tempdir = path.join(import.meta.dirname, '..', 'temp');
 
+export async function testConnection (device, options) {
+  await device.testConnection();
+}
+
 export async function resetDeviceHard (device, options) {
   const arr = new Uint8Array([ 17, 0, 2, 1, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ]);
   await device.writeData(arr);

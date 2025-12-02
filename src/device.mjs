@@ -43,7 +43,7 @@ export async function discoverDevice (name) {
 
 
 /**
- * Connect to a Bluetooth idotmatrix device.
+ * Connect to an idotmatrix bluetooth device.
  * @param {import('@stoprocent/noble').Peripheral} device 
  */
 export async function connectDevice (device) {
@@ -71,6 +71,7 @@ export async function connectDevice (device) {
     console.info(`Device disconnected, reason=${util.styleText('gray', reason?.message || reason || 'unknown')}`);
   });
 
+  device.testConnection = _ => testConnection(device);
   device.writeData = (data, options) => writeData(device, data, options);
 }
 
@@ -82,6 +83,22 @@ export async function connectDevice (device) {
 export async function disconnectDevice (device) {
   if (device.state === 'connected')
     await device.disconnectAsync();
+}
+
+
+/**
+ * Test connection.
+ * Terminate process with errorcode `1` if write error or no connection.
+ * @param {import('@stoprocent/noble').Peripheral} device
+ */
+async function testConnection (device) {
+  if (device.state !== 'connected')
+    fatal('Device not in connected state');
+  /** @type {import('@stoprocent/noble').Characteristic} */
+  const stream = device.writeStream;
+  const arr = [ 5, 0, 7, 1, 1 ];  // screen on
+  try { await stream.writeAsync(Buffer.from(arr), false); }
+  catch (err) { fatal('Device write failed'); }
 }
 
 

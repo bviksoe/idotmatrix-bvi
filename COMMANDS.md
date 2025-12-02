@@ -206,6 +206,12 @@ Command: `flip-screen`
 
 ---
 
+### Test Device Connection
+
+Command: `test-connection`
+
+---
+
 ### Sleep
 
 Command: `sleep`

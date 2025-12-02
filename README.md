@@ -139,6 +139,7 @@ The complete command list with parameters can be found here:
 | [countdown](./COMMANDS.md#countdown-effect)              | Show the Countdown effect.
 | [set-time](./COMMANDS.md#set-time)                       | Set the system time on the device.
 | [set-eco-mode](./COMMANDS.md#set-eco-mode)               | Enable eco friendly mode.
+| [test-connection](./COMMANDS.md#test-device-connection)  | Test availablility of device.
 | [reset-device-hard](./COMMANDS.md#reset-device)          | Delete data and reset device.
 | [screen-freeze](./COMMANDS.md#screen-freeze)             | Freeze the screen.
 | [screen-off](./COMMANDS.md#screen-off)                   | Turn the screen off.
