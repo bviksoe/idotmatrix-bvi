@@ -63,9 +63,12 @@ Command: `scrolltext`
 | --text             | Y     | Text (long texts may not be supported).
 | --style            |       | Scrolling style.<br>Format: 0-8 or `fixed`, `marquee`, `rtl`, `scrollup`, `scrolldown`, `strobe`, `fade`, `fallingblocks`, `laser`.
 | --color            |       | Text color (for bg-mode `color`).
+| --color-mode       |       | Color mode.<br>Format: 0-4 or `white`, `color`, `bluegradient`, `pastelgradient`, `pinkgradient`.
 | --bg-color         |       | Background color (for bg-mode `color`).
-| --bg-mode          |       | Background color mode.<br>Format: 0-4 or `white`, `color`, `bluegradient`, `pastelgradient`, `pinkgradient`.
-| --speed            |       | Scrolling speed (100 is a good value).
+| --bg-mode          |       | Background color mode.<br>Format: 0-1 or `black`, `color`.
+| --speed            |       | Scrolling speed. Default: `100`.
+| --text-size        |       | Font size. Format: `16`, `32` (Default: `32`).
+| --screen-size      |       | Alternative to --text-size. Format: `32x32` (default: `32x32`).
 
 ---
 
@@ -159,6 +162,16 @@ Command: `set-eco-mode`
 | --end-time         |       | The ending time. Format: `HH:MM`.
 | --flag             |       | Flag? Format: `0` or `1`.
 | --light            |       | Brightness percent?
+
+---
+
+### Set Draw Mode
+
+Command: `set-draw-mode`
+
+| Option             | Def   | Description
+|--------------------|-------|--------------------
+| --mode             | Y     | The drawing mode. Format: 0-1 or `disable`, `diy`.
 
 ---
 

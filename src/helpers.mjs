@@ -106,7 +106,8 @@ export function parseDimensions (value, defValue = '32x32') {
  * @returns {number} The enum value.
  */
 export function parseEnum (value, EnumValues, defValue = 0) {
-  return EnumValues[value] ?? (!isNaN(+value) ? +value : defValue);
+  if (value && isNaN(+value) && !(value in EnumValues)) warn('Unknown enum value: ' + value);
+  return EnumValues[value] ?? (isNaN(+value) ? defValue : +value);
 }
 
 
@@ -120,7 +121,7 @@ export function parseEnum (value, EnumValues, defValue = 0) {
  */
 export function parseScalingAlgorithm (name, file) {
   const ScalingNames = [ 'lanczos', 'neighbor', 'bilinear', 'bicubic', 'bicublin', 'area', 'gauss', 'spline' ];
-  if (name && !ScalingNames.includes(name)) warn('Unknown FFMPEG scaling algorithm name');
+  if (name && !ScalingNames.includes(name)) warn('Unknown FFMPEG scaling algorithm name: ' + name);
   const infile = ScalingNames.find(v => file.includes(`-scale-${v}`));
   return name || infile || 'neighbor';
 }

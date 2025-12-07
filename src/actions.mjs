@@ -183,16 +183,16 @@ export async function scoreboard (device, options) {
   await device.writeData(buf);
 }
 
-export async function drawmode (device, options) {
+export async function setDrawMode (device, options) {
   const DrawModes = { 'disable': 0, 'diy': 1 };
   const mode = helpers.parseEnum(options.mode, DrawModes, 0);
   const arr = new Uint8Array([ 5, 0, 4, 1, mode ]);
   await device.writeData(arr);
 }
-drawmode.defaultParam = 'mode';
+setDrawMode.defaultParam = 'mode';
 
 export async function image (device, options) {  
-  await drawmode(device, { mode: 'diy' });
+  await setDrawMode(device, { mode: 'diy' });
   const { file, screenSize, raw } = options;
   const scaleAlgo = helpers.parseScalingAlgorithm(options.scaleAlgo, file);
   const [ dimX, dimY ] = helpers.parseDimensions(screenSize);
@@ -223,7 +223,7 @@ export async function image (device, options) {
 image.defaultParam = 'file';
 
 export async function gif (device, options) {
-  await drawmode(device, { mode: 'diy' });
+  await setDrawMode(device, { mode: 'diy' });
   const { file, screenSize, raw } = options;
   const [ dimX, dimY ] = helpers.parseDimensions(screenSize);
   const scaleAlgo = helpers.parseScalingAlgorithm(options.scaleAlgo, file);
@@ -262,17 +262,20 @@ gif.defaultParam = 'file';
 export async function scrolltext (device, options) {
   const TextStyles = { 'fixed': 0, 'marquee': 1, 'rtl': 2, 'scrollup': 3, 'scrolldown': 4, 'strobe': 5, 'fade': 6, 'fallingblocks': 7, 'laser': 8 };
   const ColorModes = { 'white': 0, 'color': 1, 'bluegradient': 2, 'pastelgradient': 3, 'pinkgradient': 4 };
+  const BgModes = { 'black': 0, 'color': 1 };
   if (!options.text) fatal('Missing text prompt for text action');
   if (!options.colorMode && options.color) options.colorMode = 'color';
-  const { text, speed, bgMode, textSize } = options;
+  const { text, speed, textSize, screenSize } = options;
+  const [ dimX, dimY ] = helpers.parseDimensions(screenSize);
   const style = helpers.parseEnum(options.style, TextStyles, 1);
   const colorMode = helpers.parseEnum(options.colorMode, ColorModes, 0);
   const color = helpers.parseColor(options.color, 'white');
+  const bgMode = helpers.parseEnum(options.bgMode, BgModes, 0);
   const bgColor = helpers.parseColor(options.bgColor, 'black');
   // Convert text letters into an array of bitmaps...
   let width = 16, height = 32, jfont = jimpfonts.SANS_32_BLACK, sepSize = 0x05;
-  if (+textSize === 16) 
-    jfont = width = 8, height = 16, jimpfonts.SANS_16_BLACK, sepSize = 0x02;
+  if (+textSize === 16 || dimX === 16) 
+    width = 8, height = 16, jfont = jimpfonts.SANS_16_BLACK, sepSize = 0x02;
   const letterSeperator = Buffer.from([ sepSize, 0xff, 0xff, 0xff ]);
   const font = await jimp.loadFont(jfont);
   let bitmapArr = Buffer.alloc(0);
@@ -313,7 +316,7 @@ export async function scrolltext (device, options) {
   meta.writeUInt8(color.r, 7);
   meta.writeUInt8(color.g, 8);
   meta.writeUInt8(color.b, 9);
-  meta.writeUInt8(bgMode, 10);
+  meta.writeUInt8(bgMode || 0, 10);
   meta.writeUInt8(bgColor.r, 11);
   meta.writeUInt8(bgColor.g, 12);
   meta.writeUInt8(bgColor.b, 13);

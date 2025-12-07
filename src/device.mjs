@@ -1,7 +1,7 @@
 import util from 'node:util';
 import noble from '@stoprocent/noble';
 import * as helpers from './helpers.mjs';
-import { fatal } from './helpers.mjs';
+import { fatal, warn } from './helpers.mjs';
 
 const BT_IDOTMATRIX_NAME_REGEX = /^(IDM-|LEDnetWF)/;
 const BT_IDOTMATRIX_SERVICE_UUID = '00fa';
@@ -63,6 +63,9 @@ export async function connectDevice (device) {
 
   if (!device.readStream || !device.writeStream)
     fatal('Device found, but it does not have proper streams');
+
+  if (device.mtu < 40)
+    warn('Device MTU is very low. Indication of weak connection');
 
   device.readStream.setMaxListeners(999);
   device.writeStream.setMaxListeners(999);
