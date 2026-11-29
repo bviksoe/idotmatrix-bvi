@@ -8,12 +8,13 @@
 
 ## About The Project
 
-This repository is a library for communicating with an **iDotMatrix**  device.<br>
+This repository is a library for communicating with an **iDotMatrix** device.  
 These devices feature either a 32x32 or 64x64 RGB LED matrix.
 
 You can buy these devices on the AliExpress shopping website and find the Android app here:
-[iDotMatrix](https://play.google.com/store/apps/details?id=com.tech.idotmatrix&pli=1).<br>
-This library was built on the work of the [idotmatrix repo](https://github.com/8none1/idotmatrix) to reverse engineer the Bluetooth protocol. So no app is ever needed.
+[iDotMatrix](https://play.google.com/store/apps/details?id=com.tech.idotmatrix&pli=1).  
+This library was built on the work of the [idotmatrix repo](https://github.com/8none1/idotmatrix) to reverse engineer the Bluetooth protocol. 
+So no app is ever needed.
 Also this excellent Python example [python3-idotmatrix-client](https://github.com/derkalle4/python3-idotmatrix-client) provided inspiration.
 
 To display images and GIFs, you must have [ffmpeg](https://www.ffmpeg.org/) in your system PATH.
@@ -88,7 +89,7 @@ While most examples shown here are single commands executed on the command line,
 node index.mjs <DEVICE> @<FILENAME>
 ```
 
-The `@filename` syntax will load the file and execute lines one-by-one.<br>
+The `@filename` syntax will load the file and execute lines one-by-one.  
 Any line beginning with the `#` character is treated as a comment.
 
 You can try to run the sample test file:
@@ -104,7 +105,7 @@ An iDotMatrix device supports a range of effects and management commands, allowi
 
 ### Command Syntax
 
-Below is the full syntax for a command.<br>
+Below is the full syntax for a command.  
 Remember to prefix each command with `node index.mjs auto` when using the command line utility.
 
 Commands are given in kebab-case format, such as:
@@ -124,6 +125,8 @@ scrolltext --text "This is a text" --style scrollup --speed 90
 The complete command list with parameters can be found here: 
 [All Commands](./COMMANDS.md).
 
+<div class="interface">
+
 | Command                                                  | Description
 |----------------------------------------------------------|-----------------------------------
 | [clear-screen](./COMMANDS.md#clear-screen )              | Clears the screen.
@@ -141,6 +144,7 @@ The complete command list with parameters can be found here:
 | [set-eco-mode](./COMMANDS.md#set-eco-mode)               | Enable eco friendly mode.
 | [set-draw-mode](./COMMANDS.md#set-draw-mode)             | Set drawing mode.
 | [test-connection](./COMMANDS.md#test-device-connection)  | Test availablility of device.
+| [reset-device](./COMMANDS.md#reset-device)               | Soft reset; fixes uploads (text/GIF) being ignored.
 | [reset-device-hard](./COMMANDS.md#reset-device)          | Delete data and reset device.
 | [screen-freeze](./COMMANDS.md#screen-freeze)             | Freeze the screen.
 | [screen-off](./COMMANDS.md#screen-off)                   | Turn the screen off.
@@ -151,6 +155,7 @@ The complete command list with parameters can be found here:
 | [set-var](./COMMANDS.md#set-script-variable)             | Set a variable (_scripting_).
 | [run-script](./COMMANDS.md#run-javascript-code)          | Run a JavaScript plugin (_scripting_).
 
+</div>
 
 ## Useful Hints
 
@@ -178,7 +183,7 @@ set-var xyz --expr 3
 sleep --duration $XYZ$
 ```
 
-With the `run-script` command, you can write complex routines in a JavaScript file to control the device.<br>
+With the `run-script` command, you can write complex routines in a JavaScript file to control the device.  
 Here is an example:
 ```javascript
 await execute('clear-screen', { color: 'black' });
@@ -196,4 +201,5 @@ Some hints in case of troubles:
 * Allow Node.js to build the Bluetooth library support using the pre-gyp build tool.
   If you opted out of pre-gyp, reinstall both Node.js and npm.
 * Your PC must be equipped with a Bluetooth v4 adapter or better.
+* Use the `reset-device` command if scrolltext is not working.
 * Code was tested on Windows. Let me know of LINUX troubles.

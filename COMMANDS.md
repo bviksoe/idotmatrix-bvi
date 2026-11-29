@@ -177,7 +177,14 @@ Command: `set-draw-mode`
 
 ### Reset Device
 
+Command: `reset-device`
+
+Soft reset of the device internals. No stored data is deleted; brightness is set to 80%.  
+Use this when simple commands (clock, screen on/off) work, but `scrolltext`, `gif` and `image` show nothing.
+
 Command: `reset-device-hard`
+
+Deletes stored data on the device and resets it.
 
 ---
 

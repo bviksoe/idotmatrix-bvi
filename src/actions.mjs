@@ -47,6 +47,14 @@ export async function testConnection (device, options) {
   await device.testConnection();
 }
 
+// Soft reset of the device internals (no data is deleted), then restore brightness to 80%.
+// Fixes the state where simple commands work, but text/GIF/image uploads are rejected.
+export async function resetDevice (device, options) {
+  await device.writeData(new Uint8Array([ 4, 0, 3, 128 ]));
+  await device.writeData(new Uint8Array([ 5, 0, 4, 128, 80 ]));
+  await helpers.sleep(2000);  // Device rejects uploads for ~1s after a reset
+}
+
 export async function resetDeviceHard (device, options) {
   const arr = new Uint8Array([ 17, 0, 2, 1, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ]);
   await device.writeData(arr);

@@ -261,6 +261,8 @@ export function parseArgs (args, vars, actions) {
       options[optName] = true;
     else {
       let value = args[idx++];
+      if (value === undefined) 
+        continue;
       value.includes('$') && Object.entries(vars).forEach(([ key, val ]) => 
         value = value.replaceAll(`$${key.toUpperCase()}$`, String(val)));
       if (ArrayOptions.has(optName)) 
