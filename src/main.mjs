@@ -19,6 +19,8 @@ async function execute (args) {
   const { cmd, options } = helpers.parseArgs(args, vars, actions);
   helpers.logentry('Running', cmd, options)
   await helpers.tryCatch(async _ => actions[cmd](device, options, vars));
+  if (vars.rejectedThreshold && device.rejectedCount >= vars.rejectedThreshold)
+    fatal('Too many rejected packages counted')
 }
 
 

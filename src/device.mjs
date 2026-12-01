@@ -88,6 +88,7 @@ export async function connectDevice (device) {
 
   device.testConnection = _ => testConnection(device);
   device.writeData = (data, options) => writeData(device, data, options);
+  device.rejectedCount = 0;
 }
 
 
@@ -221,6 +222,7 @@ function logReply (sent, reply) {
     name += ' ' + util.styleText(color, meaning ?? `status ${status}`);
     if (entry.upload && ReplyErrors.has(meaning)) {
       res.suggestion = 'try the "reset-device" command';
+      device.rejectedCount++;
     }
   }
   else
