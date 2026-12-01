@@ -198,11 +198,11 @@ Command: `screen-freeze`
 
 Command: `screen-off`
 
----
-
-### Screen On
+Turns the screen off.
 
 Command: `screen-on`
+
+Turns the screen on again after `screen-off` have been used.
 
 ---
 
@@ -229,6 +229,8 @@ Command: `flip-screen`
 ### Test Device Connection
 
 Command: `test-connection`
+
+Utility exits with return-code `1` if the device is no longer connected or a package write error is detected.
 
 ---
 

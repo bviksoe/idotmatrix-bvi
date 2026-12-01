@@ -3,6 +3,8 @@ import * as cpr from 'node:child_process';
 import * as util from 'node:util';
 import { intToRGBA, cssColorToHex } from '@jimp/utils';
 
+export const DEBUG = false;   // Write debug info on screen?
+
 
 /**
  * Log error message and exit program.
@@ -33,7 +35,9 @@ export function warn (msg, more) {
  * @param {any} options The options provided for the command.
  */
 export function logentry (title, cmd, options) {
-  console.log(util.styleText('magenta', title) + ': ', 
+  util.inspect.styles.string = 'yellow';
+  console.log(util.styleText('magenta', title) + ':', 
+    ''.padEnd(7 - title.length, ' '),
     cmd, util.inspect(options || { }, { colors: true, compact: true, breakLength: Infinity }));
 }
 

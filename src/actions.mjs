@@ -7,7 +7,7 @@ import * as jimp from "jimp";
 import * as gifwrap from "gifwrap";
 import * as jimpfonts from "jimp/fonts";
 import * as helpers from './helpers.mjs';
-import { fatal, warn } from './helpers.mjs';
+import { fatal, warn, DEBUG } from './helpers.mjs';
 
 //
 // | Command            | Cmd     | Subcode |
@@ -376,10 +376,10 @@ export async function runScript (device, options, vars) {
   const execute = async (cmd, options) => { 
     cmd = helpers.camelCase(cmd);
     if (!Object.hasOwn(actions, cmd)) fatal('Unknown command: ' + cmd);
-    helpers.logentry('Script ', cmd, options)
+    helpers.logentry('Script', cmd, options)
     await actions[cmd](device, options, vars);
   }
-  const imports = { fs, path, shell, helpers, jimp, jimpfonts, gifwrap, execute, vars, options, device };
+  const imports = { fs, path, shell, helpers, jimp, jimpfonts, gifwrap, execute, vars, options, device, DEBUG };
   const fn = new Function(...Object.keys(imports), `return (async () => {${source}})();`);
   await helpers.tryCatch(async _ => fn(...Object.values(imports)));
 }
