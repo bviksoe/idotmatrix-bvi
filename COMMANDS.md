@@ -160,7 +160,7 @@ Command: `set-eco-mode`
 |--------------------|-------|--------------------
 | --start-time       |       | The starting time. Format: `HH:MM`.
 | --end-time         |       | The ending time. Format: `HH:MM`.
-| --flag             |       | Flag? Format: `0` or `1`.
+| --flag             |       | Flag. Format: `0` or `1`, alternative `on` or `off`.
 | --light            |       | Brightness percent?
 
 ---

@@ -89,12 +89,15 @@ export async function setBrightness (device, options) {
 setBrightness.defaultParam = 'percent';
 
 export async function setEcoMode (device, options) {
-  const { flag, startTime, endTime, light } = options;
+  const OnOffStyles = { 'on': 1, 'off': 0 };
+  const { startTime, endTime, light } = options;
+  const flag = helpers.parseEnum(options.flag, OnOffStyles, 0);
   const [ startHour, startMinute ] = helpers.parseTime(startTime);
   const [ endHour, endMinute ] = helpers.parseTime(endTime);
-  const arr = new Uint8Array([ 10, 0, 2, 128, flag || 0, startHour % 24, startMinute % 60, endHour % 24, endMinute % 60, light % 256 ]);
+  const arr = new Uint8Array([ 10, 0, 2, 128, +flag || 0, startHour % 24, startMinute % 60, endHour % 24, endMinute % 60, light % 256 ]);
   await device.writeData(arr);
 }
+setEcoMode.defaultParam = 'flag';
 
 export async function clock (device, options) {
   const ClockStyles = { 'default': 0, 'xmas': 1, 'racing': 2, 'inverted': 3, 'hourglass': 4, 'frame': 5, 'square': 6, 'band': 7 };
