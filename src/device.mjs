@@ -25,8 +25,8 @@ export async function discoverDevice (name) {
         console.log('Scan Device:', peripheral.advertisement?.localName);
       if (name === peripheral.id 
           || name === peripheral.address 
-          || name === peripheral.advertisement.localName
-          || (name === 'auto' && peripheral.advertisement.localName?.match(BT_IDOTMATRIX_NAME_REGEX))) {
+          || name === peripheral.advertisement?.localName
+          || (name === 'auto' && peripheral.advertisement?.localName?.match(BT_IDOTMATRIX_NAME_REGEX))) {
         device = peripheral;
         break;
       }
