@@ -13,7 +13,7 @@ export const DEBUG = false;   // Write debug info on screen?
  * @returns {never}
  */
 export function fatal (msg, err) {
-  console.error(util.styleText('bgRed', 'ERROR') + ':', msg, err ? '\n' + err : '');
+  console.error(util.styleText('bgRed', 'ERROR') + ':', msg, err ? '\n' + (err.message ?? err) : '');
   process.exit(1);
 }
 

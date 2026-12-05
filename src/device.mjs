@@ -32,6 +32,8 @@ export async function discoverDevice (name) {
       }
       if (Date.now() - startTime > 6_000)
         console.debug(util.styleText('gray', `Discovered another device: ${peripheral.advertisement.localName || peripheral.address || '???'}`))
+      if (Date.now() - startTime > 180_000)
+        fatal('Timeout; No device discovered')
     }
     await noble.stopScanningAsync();
   }
@@ -58,7 +60,7 @@ export async function connectDevice (device) {
   const { services, characteristics } = await device.discoverAllServicesAndCharacteristicsAsync();
 
   if (!services.some(v => v.uuid === BT_IDOTMATRIX_SERVICE_UUID))
-    fatal('Device found, but it does not have an idotmatrix service', error);
+    fatal('Device found, but it does not have an idotmatrix service');
 
   device.readStream = characteristics.find(v => v.uuid === BT_IDOTMATRIX_READ_CHARACTERISTICS);
   device.writeStream = characteristics.find(v => v.uuid === BT_IDOTMATRIX_WRITE_CHARACTERISTICS);
@@ -81,7 +83,7 @@ export async function connectDevice (device) {
   // withoutResponse writes, or ones arriving after the timeout: only shown when debugging.
   device.readStream.on('data', (data) => {
     if (device.replyWaiter?.(data)) return;
-    if (DEBUG) logReply(null, data);
+    if (DEBUG) logReply(device, null, data);
   });
   try { await device.readStream.subscribeAsync(); }
   catch (err) { warn('Could not subscribe to device replies', err); }
@@ -114,7 +116,7 @@ async function testConnection (device) {
   const stream = device.writeStream;
   const arr = [ 5, 0, 7, 1, 1 ];  // screen on
   try { await stream.writeAsync(Buffer.from(arr), false); }
-  catch (err) { fatal('Device write failed'); }
+  catch (err) { fatal('Device write failed', err); }
 }
 
 
@@ -152,7 +154,7 @@ async function writeData (device, data, options = { }) {
   await promise;  // but will never throw!
   if (!reply) return null;
   const answer = await reply;
-  logReply(data, answer);
+  logReply(device, data, answer);
   return answer;
 }
 
@@ -200,8 +202,9 @@ const ReplyErrors = new Set([ 'rejected', 'out of space' ]);
  * @param {Uint8Array | null} sent The command that was written (for context), if known.
  * @param {Buffer | null} reply The notification data.
  */
-function logReply (sent, reply) {
-  if (!reply) return logentry('Reply', 'none', { reply: 'timeout' });
+function logReply (device, sent, reply) {
+  if (!reply) 
+    return logentry('Reply', 'none', { reply: 'timeout' });
   const [ , , cmd, sub, status ] = reply;
   let name = 'unknown';
   const res = { };
