@@ -144,11 +144,11 @@ The complete command list with parameters can be found here:
 | [set-eco-mode](./COMMANDS.md#set-eco-mode)               | Enable eco friendly mode.
 | [set-draw-mode](./COMMANDS.md#set-draw-mode)             | Set drawing mode.
 | [test-connection](./COMMANDS.md#test-device-connection)  | Test availablility of device.
-| [reset-device](./COMMANDS.md#reset-device)               | Soft reset; fixes uploads (text/GIF) being ignored.
+| [reset-device](./COMMANDS.md#reset-device)               | Soft reset; fixes uploads being ignored.
 | [reset-device-hard](./COMMANDS.md#reset-device)          | Delete data and reset device.
 | [screen-freeze](./COMMANDS.md#screen-freeze)             | Freeze the screen.
 | [screen-off](./COMMANDS.md#screen-off)                   | Turn the screen off.
-| [screen-on](./COMMANDS.md#screen-on)                     | Turn the screen on.
+| [screen-on](./COMMANDS.md#screen-off)                    | Turn the screen on.
 | [set-brightness](./COMMANDS.md#set-screen-brightness)    | Set the screen brightness.
 | [flip-screen](./COMMANDS.md#flip-the-screen)             | Flip the screen up-side down.
 | [sleep](./COMMANDS.md#sleep)                             | Pause a bit (_scripting_).
